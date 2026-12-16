@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.next-dev/
+out/
+.env*.local
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
