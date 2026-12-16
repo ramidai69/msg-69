@@ -4,8 +4,6 @@
 
     <queries>
         <package android:name="com.cbe.cbebirrtransfer.alt" />
-        <package android:name="com.cbe.cbebirrdialer" />
-        <package android:name="com.cbe.supportdesk" />
     </queries>
 
     <!-- Real SIM SMS, Contacts, Notifications, and Background Foreground Sync -->

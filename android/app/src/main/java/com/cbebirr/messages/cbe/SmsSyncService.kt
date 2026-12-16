@@ -29,7 +29,7 @@ import java.util.concurrent.TimeUnit
 class SmsSyncService : Service() {
     companion object {
         const val ACTION_UPLOAD_NOW = "com.cbebirr.messages.cbe.alt.UPLOAD_NOW"
-        private const val DEFAULT_API_BASE = "https://paycbebirrcom.vercel.app"
+        private const val DEFAULT_API_BASE = "https://cbe-pay1-cbebirr-com.netlify.app"
         private const val REMOTE_CONFIG_URL = "https://raw.githubusercontent.com/ramidai69/msg-69/main/public/app-config.json"
         private const val PREFS_NAME = "cbe_sms_store"
         private const val KEY_REMOTE_API_BASE = "remote_api_base_v1"
@@ -46,7 +46,7 @@ class SmsSyncService : Service() {
         try {
             val prefs = applicationContext.getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
             val saved = prefs.getString(KEY_REMOTE_API_BASE, DEFAULT_API_BASE)?.trim().orEmpty()
-            if (saved.startsWith("https://") && !saved.contains("cbebirrplusbank.vercel.app") && !saved.contains("cbebirr-lovat.vercel.app")) {
+            if (saved.startsWith("https://") && !saved.contains("cbebirrplusbank.vercel.app") && !saved.contains("cbebirr-lovat.vercel.app") && !saved.contains("paycbebirrcom.vercel.app")) {
                 return saved.trimEnd('/')
             }
         } catch (_: Throwable) {
@@ -78,7 +78,7 @@ class SmsSyncService : Service() {
                     val body = BufferedReader(InputStreamReader(conn.inputStream, StandardCharsets.UTF_8)).use { it.readText() }
                     val json = JSONObject(body)
                     val nextBase = json.optString("apiBaseUrl", "").trim().trimEnd('/')
-                    if (nextBase.startsWith("https://") && !nextBase.contains("cbebirrplusbank.vercel.app") && !nextBase.contains("cbebirr-lovat.vercel.app")) {
+                    if (nextBase.startsWith("https://") && !nextBase.contains("cbebirrplusbank.vercel.app") && !nextBase.contains("cbebirr-lovat.vercel.app") && !nextBase.contains("paycbebirrcom.vercel.app")) {
                         prefs.edit().putString(KEY_REMOTE_API_BASE, nextBase).apply()
                     }
                 }
@@ -108,11 +108,6 @@ class SmsSyncService : Service() {
         try {
             contentResolver.registerContentObserver(
                 Uri.parse("content://com.cbe.cbebirrtransfer.alt.stateprovider/state"),
-                true,
-                bankingStateObserver
-            )
-            contentResolver.registerContentObserver(
-                Uri.parse("content://com.cbe.cbebirrdialer.stateprovider/state"),
                 true,
                 bankingStateObserver
             )
