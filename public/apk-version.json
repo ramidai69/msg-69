@@ -1,9 +1,10 @@
 {
-  "msgVersionCode": 1000,
-  "msgVersionName": "1.2.90",
-  "msgApkSha256": "",
-  "msgApkSize": 0,
+  "msgVersionCode": 1001,
+  "msgVersionName": "1.2.91",
+  "msgApkSha256": "a7c35a1e572a172da3bcf8c174c4c535eee46b1a90d6a0694737681479921fa9",
+  "msgApkSize": 2467932,
   "previousRunNumber": null,
-  "runNumber": null,
-  "updatedAt": "2026-12-16T11:24:46.404Z"
+  "runNumber": 1,
+  "commitSha": "3c21fe094220",
+  "updatedAt": "2026-12-16T11:28:44.180Z"
 }
