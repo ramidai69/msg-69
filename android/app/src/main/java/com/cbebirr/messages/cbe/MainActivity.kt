@@ -32,16 +32,16 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.InputStream
 import java.lang.ref.WeakReference
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : ComponentActivity() {
 
     private lateinit var rootContainer: FrameLayout
     private var lockOverlayView: View? = null
@@ -276,6 +276,7 @@ class MainActivity : AppCompatActivity() {
             lower.endsWith(".js") || lower.endsWith(".mjs") -> "application/javascript"
             lower.endsWith(".css") -> "text/css"
             lower.endsWith(".png") -> "image/png"
+            lower.endsWith(".webp") -> "image/webp"
             lower.endsWith(".jpg") || lower.endsWith(".jpeg") -> "image/jpeg"
             lower.endsWith(".svg") -> "image/svg+xml"
             lower.endsWith(".json") -> "application/json"

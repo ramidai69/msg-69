@@ -30,7 +30,20 @@ export default function MessagesApkPortalPage() {
   };
 
   useEffect(() => {
-    void loadStatus();
+    let active = true;
+    fetch('/api/apk-status?t=' + Date.now(), { cache: 'no-store' })
+      .then(async (res) => {
+        if (active && res.ok) {
+          setStatus((await res.json()) as ApkStatusRes);
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const sizeMb = status?.meta?.msgApkSize
